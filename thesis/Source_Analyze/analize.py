@@ -33,7 +33,7 @@ def analizeSource(data):
             return registry['trustworthiness']
             
     # Corpo da requisição GET
-    payload = {'hosts': url, 'callback': '', 'key' : '4175cd3b4e4e52fb19c4037aa6f776ba60b175c6'}
+    payload = {'hosts': url, 'callback': '', 'key' : os.environ.get('WOT_API_KEY', '')}  # the WOT API has since been shut down
 
     # requisição GET
     res = requests.get(' http://api.mywot.com/0.4/public_link_json2', params = payload)
